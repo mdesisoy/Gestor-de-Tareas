@@ -1,0 +1,82 @@
+﻿@model IEnumerable<Gestor_de_Tareas.Models.Tarea>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Lista de Tareas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear nueva tarea</a>
+    <a asp-controller="Etiquetas" asp-action="Create" class="btn btn-primary">Crear etiqueta</a>
+</p>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Titulo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaLimite)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Completada)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Etiqueta)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Titulo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaLimite)
+                    </td>
+                    <td>
+                        @if (item.Completada == true)
+                        {
+                            <i class="bi bi-check-lg text-success"></i>  <!-- icono tick verde -->
+                        }
+                        else
+                        {
+                            <i class="bi bi-x-lg text-danger"></i>      <!-- icono cruz roja -->
+                        }
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Etiqueta.Nombre)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        @* <a asp-action="Details" asp-route-id="@item.Id">Details</a>  | *@
+                        @* <a asp-action="Delete" asp-route-id="@item.Id">Delete</a> *@
+                        @* necesario hacer un form para la accion delete de post *@
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-link text-danger">Eliminar</button>
+                        </form>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No hay tareas aún.</p>
+}
+
